@@ -12,11 +12,48 @@ class FlightPage extends StatefulWidget {
 class _FlightPageState extends State<FlightPage> {
   List<Flight> flights = [];
   bool isLoading = true;
+  String _selectedLanguage = 'en';
 
   @override
   void initState() {
     super.initState();
     _loadFlights();
+  }
+
+  void _changeLanguage(String lang) {
+    setState(() {
+      _selectedLanguage = lang;
+    });
+  }
+
+  String _translate(String key) {
+    final translations = {
+      'en': {
+        'title': 'Flight List',
+        'instructions_title': 'Instructions',
+        'instructions_content': 'Manage flights between cities.',
+        'ok': 'OK',
+        'no_flights': 'No flights found.',
+        'add_flight_tooltip': 'Add Flight',
+      },
+      'fr': {
+        'title': 'Liste des vols',
+        'instructions_title': 'Instructions',
+        'instructions_content': 'Gérez les vols entre les villes.',
+        'ok': 'OK',
+        'no_flights': 'Aucun vol trouvé.',
+        'add_flight_tooltip': 'Ajouter un vol',
+      },
+      'ar': {
+        'title': 'قائمة الرحلات',
+        'instructions_title': 'تعليمات',
+        'instructions_content': 'إدارة الرحلات بين المدن.',
+        'ok': 'حسناً',
+        'no_flights': 'لا توجد رحلات.',
+        'add_flight_tooltip': 'إضافة رحلة',
+      },
+    };
+    return translations[_selectedLanguage]?[key] ?? key;
   }
 
   Future<void> _loadFlights() async {
@@ -51,7 +88,7 @@ class _FlightPageState extends State<FlightPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Flight List"),
+        title: Text(_translate('title')),
         actions: [
           IconButton(
             icon: const Icon(Icons.info_outline),
@@ -59,24 +96,33 @@ class _FlightPageState extends State<FlightPage> {
               showDialog(
                 context: context,
                 builder: (_) => AlertDialog(
-                  title: const Text("Instructions"),
-                  content: const Text("Manage flights between cities."),
+                  title: Text(_translate('instructions_title')),
+                  content: Text(_translate('instructions_content')),
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.pop(context),
-                      child: const Text("OK"),
+                      child: Text(_translate('ok')),
                     ),
                   ],
                 ),
               );
             },
           ),
+          PopupMenuButton<String>(
+            icon: const Icon(Icons.language),
+            onSelected: _changeLanguage,
+            itemBuilder: (_) => [
+              PopupMenuItem(value: 'en', child: Text('English (UK)')),
+              PopupMenuItem(value: 'fr', child: Text('Français')),
+              PopupMenuItem(value: 'ar', child: Text('العربية')),
+            ],
+          ),
         ],
       ),
       body: isLoading
           ? const Center(child: CircularProgressIndicator())
           : flights.isEmpty
-          ? const Center(child: Text("No flights found."))
+          ? Center(child: Text(_translate('no_flights')))
           : ListView.builder(
         itemCount: flights.length,
         itemBuilder: (context, index) {
@@ -84,8 +130,8 @@ class _FlightPageState extends State<FlightPage> {
           return ListTile(
             title: Row(
               children: [
-                Icon(Icons.airplanemode_active, size: 30),
-                SizedBox(width: 10),
+                const Icon(Icons.airplanemode_active, size: 30),
+                const SizedBox(width: 10),
                 Text('${flight.departureCity} → ${flight.destinationCity}'),
               ],
             ),
@@ -97,7 +143,7 @@ class _FlightPageState extends State<FlightPage> {
       floatingActionButton: FloatingActionButton(
         onPressed: _navigateToAddFlight,
         child: const Icon(Icons.add),
-        tooltip: "Add Flight",
+        tooltip: _translate('add_flight_tooltip'),
       ),
     );
   }
