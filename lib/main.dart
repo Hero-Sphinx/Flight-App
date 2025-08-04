@@ -3,7 +3,9 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 //import 'customer/customer_page.dart';
 import 'airplane/airplane_page.dart';
 import 'flights/flight_page.dart';
-//import 'reservation/reservation_page.dart';
+import 'reservation/reservation_page.dart';
+
+
 
 void main() {
   // Initialize sqflite_ffi for desktop platforms
@@ -21,17 +23,10 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Airline Management App',
       theme: ThemeData(
-        primarySwatch: Colors.blue,
+        primarySwatch: Colors.deepPurple,
       ),
       home: const MainPage(),
       debugShowCheckedModeBanner: false,
-      supportedLocales: const [
-        Locale('en', 'US'),
-        Locale('en', 'GB'),
-      ],
-      localizationsDelegates: const [
-        // Optional: Add localization delegates here
-      ],
     );
   }
 }
@@ -41,6 +36,17 @@ class MainPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final buttonStyle = ElevatedButton.styleFrom(
+      backgroundColor: Colors.deepPurple,
+      foregroundColor: Colors.white,       // Text (and icon) color
+      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 28),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
+      elevation: 6,
+      textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+    );
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Airline System'),
@@ -68,29 +74,38 @@ class MainPage extends StatelessWidget {
       ),
       body: Padding(
         padding: const EdgeInsets.all(20.0),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-           //Add the elevated code button here
-            const SizedBox(height: 10),
-            ElevatedButton(
-              onPressed: () => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => AirplanePage()),
+        child: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ElevatedButton(
+                style: buttonStyle,
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => ReservationPage()),
+                ),
+                child: const Text('Reservation'),
               ),
-              child: const Text('Airplane List'),
-            ),
-            const SizedBox(height: 10),
-            ElevatedButton(
-              onPressed: () => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => FlightPage()),
+              const SizedBox(height: 16),
+              ElevatedButton(
+                style: buttonStyle,
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => AirplanePage()),
+                ),
+                child: const Text('Airplane List'),
               ),
-              child: const Text('Flight List'),
-            ),
-            const SizedBox(height: 10),
-            //Add elevated key code here
-          ],
+              const SizedBox(height: 16),
+              ElevatedButton(
+                style: buttonStyle,
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => FlightPage()),
+                ),
+                child: const Text('Flight List'),
+              ),
+            ],
+          ),
         ),
       ),
     );
