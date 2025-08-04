@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
-//import 'customer/customer_page.dart';
+import 'customer/customer_page.dart';
 import 'airplane/airplane_page.dart';
 import 'flights/flight_page.dart';
 import 'reservation/reservation_page.dart';
@@ -103,6 +103,14 @@ class MainPage extends StatelessWidget {
                   MaterialPageRoute(builder: (_) => FlightPage()),
                 ),
                 child: const Text('Flight List'),
+              ), const SizedBox(height: 16),
+              ElevatedButton(
+                style: buttonStyle,
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => CustomerPage()),
+                ),
+                child: const Text('Customer'),
               ),
             ],
           ),
